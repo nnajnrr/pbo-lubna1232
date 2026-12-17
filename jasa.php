@@ -1,19 +1,16 @@
 <?php
 
-namespace Praktikum\Produk;
+namespace Praktikum;
 
 require_once('./produk.php');
+require_once('./payment.php');
 
 use Praktikum\Produk;
 
 class Jasa extends Produk {
 
-    public function payment($tipe) {
+    public function payment(PaymentInterface  $payment) {
 
-        return match ($tipe) {
-            "virtual" => "Virtual Account",
-            "qris" => "QRIS",
-            default => "hanya bisa virtual account dan qris"
-        };
+return $payment->pay();
     }
 }

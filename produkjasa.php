@@ -1,11 +1,15 @@
 <?php
 
 require_once('./jasa.php');
+require_once('./virtual_account.php');
+require_once('./qris.php');
 
-use Pbo\Marketplace\Produk;
+use Praktikum\Jasa;
+use Praktikum\VirtualAccount;
+use Praktikum\Qris;
 
 //object
-$produk = new Produk();
+$produk = new Jasa();
 
 $produk ->setKode("P0001")
         ->setNama("Laptop")
@@ -24,10 +28,14 @@ echo "<br/>";
 echo "Stok: ". $produk->getStok();
 echo "<br/>";
 
-echo "Pajak: ". $produk->pajak();
-echo "<br/>";
+echo "Pajak: " . $produk->pajak() . "%";
+echo "<br>";
 
 echo "total harga setelah pajak: Rp.". $produk->total();
 
 echo "<br/>";
-echo "Metode Pembayaran: ". $produk->payment("qris");
+echo "Metode Pembayaran: ". $produk->payment(new VirtualAccount());
+
+echo "<br>";
+
+echo "Metode Pembayaran: " .$produk->payment(new Qris());
